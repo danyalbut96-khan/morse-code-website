@@ -1,47 +1,32 @@
 # Morse — The signal studio: full product notes
 
-Morse Studio is a static client-side web application. The website provides an overview, text-to-Morse encoder, Morse-to-text decoder, alphabet/prosign reference, practice quiz, About page and Cipher Lab.
+Morse Studio is a static, client-side web application. It provides an overview, text-to-Morse encoder, Morse-to-text decoder, alphabet/prosign reference, practice quiz, classic cipher library, ECDH contacts vault, user guide, and Cipher Lab — all running locally in the browser without any backend or database.
 
 ## Morse translation
-International Morse letters A-Z, digits 0-9, punctuation and common prosigns are supported. A slash separates words. An app-specific Arabic/Urdu extension table is included; it is a convenience mapping and must not be treated as a single globally standardized encoding. Audio timing exposes WPM and Farnsworth spacing and tone frequency. Light and vibration output are best-effort device capabilities. Tap-key controls accept dots, dashes, letter gaps and word gaps.
+International Morse letters A-Z, digits 0-9, punctuation, and common prosigns are supported. A slash (`/`) separates words. An app-specific Arabic/Urdu extension table is included as a convenience mapping and must not be treated as a single globally standardized encoding. Audio timing exposes WPM, Farnsworth spacing, and tone frequency (Hz), plus WAV export. Light and vibration output are best-effort device capabilities. Tap-key controls accept dots, dashes, letter gaps, and word gaps.
 
-## Cipher Lab: Codebook
-A personal codebook maps words to emoji sequences. Templates can be customized, unknown words use a character-level fallback alphabet, and JSON import/export is available. This mode is reversible obfuscation and does not provide confidentiality against someone who can inspect the mapping or infer it.
+## Cipher Lab: Codebook & Local Fragment Rooms
+A personal codebook maps words to emoji sequences. Templates can be customized, unknown words use a character-level fallback, and JSON import/export is available. This mode is reversible obfuscation and does not provide confidentiality against someone who can inspect or infer the mapping. The Secret Room tab generates a high-entropy random key in the URL fragment (`#room=...`), which browsers do not send in HTTP requests.
 
 ## Cipher Lab: Secure
-The application uses Web Crypto AES-256-GCM. A key is derived from the user's passphrase using PBKDF2-HMAC-SHA-256 with 600,000 iterations. Each encryption generates a cryptographically random 16-byte salt and 12-byte GCM nonce. The JSON envelope is represented as emoji pairs (hexadecimal nibbles encoded with emoji). Decryption authenticates the message; a wrong passphrase or modified ciphertext fails authentication. The passphrase is not stored. Do not reuse weak passwords. Secure URL fragments are bearer secrets and should be shared privately.
+The application uses Web Crypto AES-256-GCM. A key is derived from the user's passphrase using PBKDF2-HMAC-SHA-256 with 600,000 iterations. Each encryption generates a cryptographically random 16-byte salt and 12-byte GCM nonce. The JSON envelope is represented as emoji pairs (hexadecimal nibbles encoded with emoji). Decryption authenticates the message; a wrong passphrase or modified ciphertext fails authentication. Passphrases are never stored or transmitted.
 
-## Data handling
-No server receives plaintext, passphrases, codebooks or ciphertext during normal operation. The app may persist theme, encrypted saved codebook and a short local history in browser storage. A panic wipe clears the app's local storage and caches on the current browser origin.
-
-## Accessibility and offline
-Semantic controls, visible focus styles, labels and reduced-motion CSS are included. A service worker caches the application shell for offline use after first visit. Browser/device support varies for vibration, audio and screen flashing.
-
-## Contact / brand
-Built by CloudExify. CloudExify Technologies (Private) Limited, Islamabad. https://cloudexify.site
-
-
-## Update 2: ECDH contacts
-The Contacts screen supports P-256 ECDH public-key exchange. Each contact has a local ECDH key pair; private PKCS#8 material and contact records are stored inside an AES-GCM encrypted vault. The vault key is derived from a local PIN with PBKDF2-HMAC-SHA-256 (310,000 iterations), a random salt and nonce. Peers derive an AES-256-GCM key using ECDH and HKDF-SHA-256. A safety fingerprint consists of four emoji and a six-digit code; users must compare it over a separate trusted channel. Rotating a contact key requires the peer to import the new public key and verify the new fingerprint. Revocation removes local key material but cannot revoke copies held by the peer.
+## ECDH Contacts & Vault
+The Contacts screen supports P-256 ECDH public-key exchange. Each contact has a local ECDH key pair; private PKCS#8 material and contact records are stored inside an AES-GCM encrypted vault. The vault key is derived from a local PIN with PBKDF2-HMAC-SHA-256 (310,000 iterations), a random salt, and a random nonce. Peers derive an AES-256-GCM key using ECDH and HKDF-SHA-256. A safety fingerprint consists of four emoji and a six-digit code; users must compare it over a separate trusted channel.
 
 ## Expiring and view-once contact messages
-ECDH contact messages carry an authenticated expiry timestamp and a view-once preference inside the encrypted payload. The decoder rejects expired messages. Fixed-size padding rounds plaintext payloads into buckets, which hides exact length but reveals the selected bucket. View-once clears the local display after a short delay; it cannot prevent screenshots, memory inspection or saving the plaintext.
-
-## PWA sharing and additional pages
-The PWA manifest declares a POST share target at /share. The service worker intercepts the form locally, stores the draft in Cache Storage and redirects to /share without putting message content in the URL or sending it to the application server. Contacts, Privacy, How it works and Share routes are added to the app shell and sitemap. The same-origin frame policy permits same-origin iframe embedding; this does not itself constitute a finished embeddable widget SDK.
-
-## Current scope notes
-The ECDH contact flow and the associated crypto core are implemented as a separate feature from the legacy passphrase Secure mode. Existing Update 1 codebooks, ciphertext and Secret Room links retain their old format. See docs/MIGRATION-UPDATE-2.md and docs/THREAT-MODEL.md. Camera decoding, microphone decoding, image steganography, decoy messages, zero-width/word-list disguise, full four-language UI translation, Argon2id WASM, Diceware, Chrome extension, npm package publishing and a finished iframe widget are not represented as completed features in this build.
-
+ECDH contact messages carry an authenticated expiry timestamp and a view-once preference inside the encrypted payload. The decoder rejects expired messages. Fixed-size padding rounds plaintext payloads into buckets, hiding exact length while revealing the selected bucket. View-once clears the local display after a short delay; it cannot prevent screenshots, memory inspection, or recipient copies.
 
 ## Stealth and media tools
-The Stealth Lab creates a versioned AES-GCM encrypted payload locally, then supports emoji nibble encoding, English or Urdu word-pair encoding, zero-width embedding in a cover sentence and PNG RGB least-significant-bit embedding. Decode the representation before decrypting. The payload includes an expiry timestamp and view-once preference; view-once only clears the local display on a timer. Decoy mode stores two independent encrypted payloads and is not guaranteed plausible deniability. The six-word phrase generator uses a compact bundled word bank and is not the official Diceware 7776-word list. PBKDF2-SHA256 is used; Argon2id WASM is not bundled.
+The Stealth Lab creates a versioned AES-GCM encrypted payload locally, then supports emoji nibble encoding, English or Urdu word-pair encoding, zero-width embedding in a cover sentence, and PNG RGB least-significant-bit embedding. Decoy mode stores two independent encrypted payloads. Camera light sampling, torch transmission, microphone tone timing, and animated WebM light output are experimental and browser/device dependent.
 
-Camera light sampling, torch transmission, microphone tone timing and animated WebM light output are experimental and browser/device dependent. Media is processed in the browser. The PWA share target uses a POST request intercepted by the service worker and a local Cache Storage draft. The local QR generator is bundled under qrcode.min.js; contact key QR image scanning uses BarcodeDetector where available.
+## Data handling & PWA
+No server receives plaintext, passphrases, codebooks, private keys, or ciphertext. The app may persist theme, encrypted saved codebook, encrypted contacts vault, Koch learning progress, and a short local history in browser storage. A service worker (`sw.js`) caches the application shell for offline use and intercepts PWA POST share-target drafts at `/share` into local Cache Storage. A panic wipe (and triple-tap on the brand mark) clears local storage, session storage, caches, and service worker registrations on the current origin.
 
 ## Distribution
 - `packages/morse-core`: dependency-free CommonJS/ESM Morse core with Node tests.
-- `extension`: Manifest V3 context-menu extension for selected-text encode/decode.
-- `embed/`: standalone widget; `embed.js` creates an iframe. The embed route has a dedicated CSP frame-ancestors rule.
-- Optional local pageview counters are off by default, store only per-route totals in localStorage and never send analytics requests.
-- Language switcher currently translates navigation labels and applies RTL direction for Urdu/Arabic. Full-page localization is still incomplete.
+- `extension/`: Manifest V3 context-menu extension for selected-text encode/decode.
+- `embed/`: standalone iframe widget (`embed.js` and `embed/widget.js`) with a dedicated CSP `frame-ancestors *` header.
+
+## Contact / brand
+Built by CloudExify Technologies (Private) Limited, Islamabad. https://cloudexify.site

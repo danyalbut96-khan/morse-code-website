@@ -118,5 +118,3 @@ Offline availability is not guaranteed until the first successful installation/c
 - The new /ciphers route contains educational tools for Caesar, Atbash, Vigenère, Rail Fence, Pigpen, Tap Code, Braille, NATO phonetic, binary, hexadecimal, Base64, Semaphore-style directional glyphs and Baconian.
 - Every cipher in this library is labelled classic / not secure. These are encodings and puzzle systems, not substitutes for the existing ECDH + AES-GCM secure messaging.
 - The cipher library is bundled locally and added to the service-worker cache. Auto-detection is heuristic and must not be treated as proof of a cipher.
-- A Supabase room-schema migration is included as an unactivated foundation. It stores ciphertext envelopes and uses RLS; no live Secret Room UI, Supabase client, auth, billing or cloud sync is enabled in this phase.
-- See docs/UPDATE-3-SECURITY-BOUNDARIES.md and docs/UPDATE-3-DEPLOYMENT.md before applying any database migration.

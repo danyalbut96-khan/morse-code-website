@@ -1,1 +1,94 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d18"><meta name="description" content="Browse international Morse letters, numbers, punctuation and prosigns."><link rel="canonical" href="https://morse-code-translator-jade.vercel.app/alphabet"><meta property="og:type" content="website"><meta property="og:title" content="Morse Alphabet & Prosigns | Morse Studio"><meta property="og:description" content="Browse international Morse letters, numbers, punctuation and prosigns."><meta property="og:image" content="https://morse-code-translator-jade.vercel.app/og-image.svg"><meta property="og:url" content="https://morse-code-translator-jade.vercel.app/alphabet"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Morse Alphabet & Prosigns | Morse Studio"><meta name="twitter:description" content="Browse international Morse letters, numbers, punctuation and prosigns."><meta name="twitter:image" content="https://morse-code-translator-jade.vercel.app/og-image.svg"><title>Morse Alphabet & Prosigns | Morse Studio</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/style.css"></head><body><div class="ambient ambient-one"></div><div class="ambient ambient-two"></div><header class="site-header"><a class="brand" href="/"><span class="brand-mark">M</span><span>MORSE<span class="brand-dot">.</span></span></a><nav class="main-nav" id="nav" aria-label="Main navigation"><a href="/">Overview</a><a href="/encoder">Encoder</a><a href="/decoder">Decoder</a><a href="/alphabet">Alphabet</a><a href="/cipher">Cipher Lab</a><a href="/practice">Practice</a><a href="/about">About</a></nav><div class="header-actions"><a class="header-cta" href="/encoder">Open studio ↗</a><button class="theme-toggle" id="theme" aria-label="Toggle color theme">☼</button><button class="menu-toggle" id="menu" aria-label="Toggle navigation">☰</button></div></header><main id="app" tabindex="-1"></main><footer class="site-footer"><a class="brand footer-brand" href="/"><span class="brand-mark">M</span><span>MORSE<span class="brand-dot">.</span></span></a><span>Built for curious minds and clear signals.</span><span class="cloudexify">Built by <a href="https://cloudexify.site" rel="noopener">CloudExify ↗</a><small>CloudExify Technologies (Private) Limited, Islamabad</small></span></footer><div class="toast" id="toast" role="status" aria-live="polite"></div><script src="/qrcode.min.js" defer></script><script src="/extras.js" defer></script><script src="/app.js" defer></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b0d14">
+  <meta name="description" content="Browse international Morse letters, numbers, punctuation and prosigns.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://morse-code-translator-jade.vercel.app/alphabet">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Morse Alphabet &amp; Prosigns | Morse Studio">
+  <meta property="og:description" content="Browse international Morse letters, numbers, punctuation and prosigns.">
+  <meta property="og:url" content="https://morse-code-translator-jade.vercel.app/alphabet">
+  <meta property="og:image" content="https://morse-code-translator-jade.vercel.app/og-image.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Morse Alphabet &amp; Prosigns | Morse Studio">
+  <meta name="twitter:description" content="Browse international Morse letters, numbers, punctuation and prosigns.">
+  <meta name="twitter:image" content="https://morse-code-translator-jade.vercel.app/og-image.svg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <title>Morse Alphabet &amp; Prosigns | Morse Studio</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Morse — The signal studio","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","description":"A privacy-first browser-based Morse translator and emoji cipher studio.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this website upload my messages?","acceptedAnswer":{"@type":"Answer","text":"No. Message processing and encryption happen in your browser."}},{"@type":"Question","name":"Is the emoji codebook secure encryption?","acceptedAnswer":{"@type":"Answer","text":"No. Codebook mode is reversible obfuscation. Use Secure mode for AES-GCM authenticated encryption."}},{"@type":"Question","name":"What happens if I forget my passphrase?","acceptedAnswer":{"@type":"Answer","text":"There is no password reset or recovery service. Without the correct passphrase, encrypted content cannot be decrypted."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Morse home">
+      <span class="brand-mark" aria-hidden="true">·—</span>
+      <span>Morse</span>
+    </a>
+    <nav class="main-nav" id="nav" aria-label="Main navigation">
+      <a href="/" data-route="/">Overview</a>
+      <a href="/encoder" data-route="/encoder">Encoder</a>
+      <a href="/decoder" data-route="/decoder">Decoder</a>
+      <a href="/alphabet" data-route="/alphabet">Alphabet</a>
+      <a href="/cipher" data-route="/cipher">Cipher Lab</a>
+      <a href="/ciphers" data-route="/ciphers">Cipher Library</a>
+      <a href="/practice" data-route="/practice">Practice</a>
+      <a href="/contacts" data-route="/contacts">Contacts</a>
+      <a href="/guide" data-route="/guide">User guide</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-cta" href="/encoder">Open studio</a>
+      <button class="theme-toggle" id="theme" type="button" aria-label="Toggle color theme">☼</button>
+      <button class="mini-button" id="app-lock" type="button">App lock</button>
+      <button class="menu-toggle" id="menu" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main id="app" tabindex="-1">
+    <noscript>
+      <h1>Morse Alphabet &amp; Prosigns | Morse Studio</h1>
+      <p>Browse international Morse letters, numbers, punctuation and prosigns.</p>
+    </noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-meta">
+      <a class="brand footer-brand" href="/">
+        <span class="brand-mark" aria-hidden="true">·—</span>
+        <span>Morse</span>
+      </a>
+      <span>Built for clear signals and local privacy.</span>
+    </div>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="/about" data-route="/about">About</a>
+      <a href="/privacy" data-route="/privacy">Privacy</a>
+      <a href="/how-it-works" data-route="/how-it-works">How it works</a>
+      <a href="/embed/" target="_blank" rel="noopener">Embed widget</a>
+    </nav>
+    <div class="footer-actions">
+      <span class="cloudexify">
+        <span>Built by <a href="https://cloudexify.site" target="_blank" rel="noopener"><img src="/cloudexify.svg" alt="CloudExify" width="112" height="24"></a></span>
+        <small>CloudExify Technologies (Private) Limited, Islamabad</small>
+      </span>
+      <button class="mini-button" id="app-lock-disable" type="button">Disable lock</button>
+      <button class="mini-button button-danger" id="panic-wipe" type="button">Panic wipe</button>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/crypto-core.js" defer></script>
+  <script src="/contacts.js" defer></script>
+  <script src="/qrcode.min.js" defer></script>
+  <script src="/extras.js" defer></script>
+  <script src="/i18n.js" defer></script>
+  <script src="/guide.js" defer></script>
+  <script src="/cipher-library.js" defer></script>
+  <script src="/app.js" defer></script>
+</body>
+</html>

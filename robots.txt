@@ -1,3 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /_share-draft
+
 Sitemap: https://morse-code-translator-jade.vercel.app/sitemap.xml
+# LLMs: https://morse-code-translator-jade.vercel.app/llms.txt
+# Full LLMs context: https://morse-code-translator-jade.vercel.app/llms-full.txt

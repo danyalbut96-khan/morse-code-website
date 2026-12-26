@@ -1,36 +1,45 @@
 # Morse — The signal studio
 
-A browser-based, privacy-first Morse translator and personal cipher studio.
+> A browser-based, privacy-first Morse code translator, audio/light signal studio, practice quiz, and client-side cipher workspace. Runs 100% locally with no backend, database, or account required.
 
 ## Main pages
-- / — Overview
-- /encoder — Text to Morse with audio, light, vibration and tap-key input
-- /decoder — Morse to text
-- /alphabet — International Morse reference and app-specific Arabic/Urdu extensions
-- /cipher — Emoji codebook (obfuscation) and legacy passphrase AES-256-GCM encryption
-- /practice — Morse recognition quiz
-- /contacts — ECDH P-256 public-key exchange, PIN-encrypted local contacts and safety fingerprints
-- /privacy — Privacy practices and limitations
-- /how-it-works — Browser APIs and local processing explanation
-- /about — About Morse Studio
-- /embed/ — Standalone embeddable Morse widget
+- [Overview](https://morse-code-translator-jade.vercel.app/): Studio overview, live signal preview, and quick encode/decode workspace
+- [Encoder](https://morse-code-translator-jade.vercel.app/encoder): Text to Morse with audio (WPM, Farnsworth, Hz), screen flash, vibration, WAV export, and tap-key input
+- [Decoder](https://morse-code-translator-jade.vercel.app/decoder): Morse to text with keyboard tap-to-key and audio playback
+- [Alphabet](https://morse-code-translator-jade.vercel.app/alphabet): International Morse reference (letters, numbers, punctuation, prosigns) and app-specific Arabic/Urdu extensions
+- [Cipher Lab](https://morse-code-translator-jade.vercel.app/cipher): Emoji codebook (obfuscation), AES-256-GCM passphrase encryption, and local fragment-only room links
+- [Cipher Library](https://morse-code-translator-jade.vercel.app/ciphers): Educational classic ciphers (Caesar, Atbash, Vigenere, Rail Fence, Pigpen, Tap Code, Braille, NATO, Binary, Hex, Base64, Semaphore, Baconian) with auto-detector
+- [Practice](https://morse-code-translator-jade.vercel.app/practice): Morse recognition quiz and Koch learning path
+- [Contacts](https://morse-code-translator-jade.vercel.app/contacts): ECDH P-256 public-key exchange, PIN-encrypted local vault, and safety fingerprints
+- [User Guide](https://morse-code-translator-jade.vercel.app/guide): Step-by-step beginner instructions
+- [Privacy](https://morse-code-translator-jade.vercel.app/privacy): Local processing, browser storage, and client-side limitations
+- [How It Works](https://morse-code-translator-jade.vercel.app/how-it-works): Browser APIs and local cryptographic primitives
+- [About](https://morse-code-translator-jade.vercel.app/about): About Morse Studio and CloudExify Technologies
+- [Embed Widget](https://morse-code-translator-jade.vercel.app/embed/): Standalone embeddable Morse widget
 
 ## Privacy and security
-- Morse translation and supported cryptographic operations run locally in the browser.
-- No account, content analytics or message backend is required.
-- Codebook mode is obfuscation, not encryption.
-- Legacy Secure mode uses AES-256-GCM and PBKDF2-SHA256 with 600,000 iterations.
-- ECDH contact mode uses P-256, HKDF-SHA256 and AES-256-GCM.
-- Contact private keys are stored inside a PIN-encrypted local vault using PBKDF2-SHA256 (310,000 iterations).
+- All Morse translation and cryptographic operations run locally in the browser using Web Crypto API.
+- No account, database, or message backend is required.
+- Codebook mode and classic ciphers are obfuscation/educational tools, not encryption.
+- Legacy Secure mode uses AES-256-GCM and PBKDF2-HMAC-SHA256 with 600,000 iterations.
+- ECDH contact mode uses P-256, HKDF-SHA256, and AES-256-GCM.
+- Contact private keys are stored inside a PIN-encrypted local vault using PBKDF2-HMAC-SHA256 (310,000 iterations).
 - Safety fingerprints must be compared out of band to reduce public-key substitution risk.
-- Stealth Lab supports AES-GCM encrypted messages, emoji and word-list disguise, zero-width cover text and PNG least-significant-bit steganography.
-- QR generation is bundled locally; contact QR image scanning uses BarcodeDetector where supported.\n- Camera/torch, microphone decoding and animated WebM light signals depend on browser/device support.\n- The Koch learning path stores levels, streaks and milestone achievements locally.\n- A Manifest V3 Chrome extension, iframe widget and dependency-free Morse core package are included in the repository.
-- Opt-in analytics stores only local per-route pageview counts; it sends no analytics requests.
-- Expiry is checked during decryption. View-once clearing is best-effort, not screenshot-proof.
+- Stealth Lab supports AES-GCM encrypted messages, emoji and word-list disguise, zero-width cover text, and PNG least-significant-bit steganography.
+- QR generation is bundled locally (`qrcode.min.js`); contact QR image scanning uses `BarcodeDetector` where supported.
+- Camera/torch, microphone decoding, and animated WebM light signals depend on browser/device support.
+- The Koch learning path stores levels, streaks, and milestone achievements locally.
+- Includes a Manifest V3 Chrome extension (`extension/`), iframe widget (`embed/`), and dependency-free Morse core package (`packages/morse-core/`).
+- Opt-in analytics stores only local per-route pageview counts in `localStorage`; no analytics requests are sent.
+- Expiry is checked during decryption. View-once clearing is best-effort and not screenshot-proof.
 
 ## Limitations
-- No protection against compromised devices, malicious browser extensions, screenshots, weak PINs, traffic analysis or recipient copies.
+- No protection against compromised devices, malicious browser extensions, screenshots, weak PINs, traffic analysis, or recipient copies.
 - Fixed-size padding reveals a size bucket, not the exact original message length.
 - Arabic/Urdu mappings are app-specific extensions and are not represented as a universal official Morse standard.
-- Browser audio, vibration, clipboard and sharing depend on device support.\n- Argon2id WASM and full-page English/Urdu/Arabic/Hindi localization are not included. The bundled six-word phrase generator is Diceware-style, not the official 7776-word Diceware list.
-- Legacy passphrase ciphertext and ECDH contact envelopes are different formats.
+- Browser audio, vibration, clipboard, and sharing depend on device support.
+- Argon2id WASM is not bundled. The bundled six-word phrase generator uses a compact word bank, not the official 7776-word Diceware list.
+- Legacy passphrase ciphertext and ECDH contact envelopes use different formats.
+
+## Full details
+- [llms-full.txt](https://morse-code-translator-jade.vercel.app/llms-full.txt)
