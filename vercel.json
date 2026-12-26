@@ -44,6 +44,10 @@
     {
       "source": "/ciphers",
       "destination": "/index.html"
+    },
+    {
+      "source": "/rooms",
+      "destination": "/index.html"
     }
   ]
 }
